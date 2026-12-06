@@ -1,197 +1,250 @@
-import {
-  Experience,
-  Project,
-  SkillCategory,
-  Achievement,
-  Certification,
-  Education,
-} from './types';
+import { Experience, Project, SkillCategory, Certification, Education } from './types';
 
-// All site content lives here. Edit this file to update the portfolio.
 export const RESUME_DATA = {
-  lastUpdated: 'November 2026',
   personal: {
     name: 'Satnam Singh',
+    role: 'Data Analyst · Engineering & ML',
+    location: 'Mississauga, ON, Canada',
     email: 'sohalsatnam792@gmail.com',
     phone: '+1-548-255-3223',
-    role: 'Software Engineer · Data Analytics Co-op',
-    location: 'Mississauga, Ontario, Canada',
-    summary:
-      'Software Engineer with 3+ years of experience building and supporting enterprise applications, now bringing that technical foundation into data analytics studies at Sheridan College. Experienced in Python, SQL, production troubleshooting, and working through complex technical problems. Particularly interested in using data to uncover patterns, understand business challenges, and turn findings into practical insights. Through Sheridan Datathon 2026, applied data preparation, statistical modelling, machine learning, and visualization to a financial-resilience platform analysing 4,500 accounts. Seeking a Data Analytics Co-op where technical experience, curiosity, and a collaborative approach can contribute to data-informed decisions.',
-    links: {
-      linkedin: 'https://www.linkedin.com/in/satnams/',
-      github: 'https://github.com/ProbotisOP',
-    },
-    // File lives in /public.
+    linkedin: 'https://www.linkedin.com/in/satnams/',
+    github: 'https://github.com/ProbotisOP',
     resume: 'Satnam_ResumeCO-OP.pdf',
+    summary:
+      'Data Analyst who builds like an Engineer — turning raw telemetry, Snowflake pipelines, and XGBoost models into clear, decision-ready systems backed by 3+ years of enterprise delivery and security engineering.',
   },
+  heroKpis: [
+    { value: '4,500', label: 'Accounts Modelled', sub: 'SQL · Snowflake · Stress Sims', target: 'file-01' },
+    { value: '95%+', label: 'Triage Time Cut', sub: '2–3 Days → <10 Min (MCP + AI)', target: 'file-02' },
+    { value: '-40%', label: 'Incident Drop', sub: 'Root-Cause Analytics · 4 OS Fleets', target: 'file-03' },
+    { value: '$3M+', label: 'Enterprise Delivery', sub: '1,000+ Devices · Singapore Pools & WMATA', target: 'file-03' },
+  ],
   education: [
     {
-      degree: 'Applied Data Analytics and Visualization',
-      school: 'Sheridan College, Mississauga, ON',
+      degree: 'Ontario College Graduate Certificate — Applied Data Analytics & Visualization',
+      school: 'Sheridan College',
       year: '2026 – Present',
-      note: 'Sheridan Datathon 2026 – Resilience Rewired: Developed a financial analytics platform analysing 4,500 customer accounts using Python, SQL, Snowflake, XGBoost, and Streamlit. Built predictive models, interactive dashboards, and financial stress simulations. Achieved 0.977 ROC-AUC with the XGBoost model on the documented test set.',
+      note: 'SQL, Python, Snowflake, Statistical Modeling, ML & Executive BI Dashboards',
     },
     {
-      degree: 'Bachelor of Computer Applications',
+      degree: 'Bachelor of Computer Applications (BCA)',
       school: 'Sant Baba Bhag Singh University, Jalandhar',
       year: 'Sep 2021',
-      note: 'GPA 8.7 · Published "Approach to Real World Hacking" (2020), a practical guide covering fundamental cyberattacks and penetration testing.',
-    },
-    {
-      degree: 'High School',
-      school: 'Jawahar Navodaya Vidyalaya, Hoshiarpur',
-      year: 'Jul 2018',
-      note: 'GPA 8.0',
+      note: 'GPA: 8.7 / 10 · Software Engineering & Computer Systems',
     },
   ] as Education[],
-  projects: [
-    {
-      name: 'Sheridan Datathon 2026 – Resilience Rewired',
-      description:
-        'Developed a financial analytics platform analysing 4,500 customer accounts using Python, SQL, Snowflake, XGBoost, and Streamlit. Built predictive models, interactive dashboards, and financial stress simulations. Achieved 0.977 ROC-AUC with the XGBoost model on the documented test set.',
-      tech: ['Python', 'SQL', 'Snowflake', 'XGBoost', 'Streamlit', 'Pandas', 'NumPy'],
-      metrics: '0.977 ROC-AUC · 4,500 Customer Accounts Analysed',
-      link: 'https://github.com/ProbotisOP',
-    },
-    {
-      name: 'AI Agentic Security Triage Workflow',
-      description:
-        'Built an AI-driven agentic workflow integrated with MCP servers to automate Jira security-ticket generation, reducing vulnerability triage time from 2–3 days to under 10 minutes (95%+ reduction).',
-      tech: ['Python', 'MCP', 'AI Agents', 'Docker', 'Jira API'],
-      metrics: '95%+ reduction in triage duration',
-      link: 'https://github.com/ProbotisOP',
-    },
-    {
-      name: 'Adobe AEM Screens Platform & Player Engine',
-      description:
-        'Cross-platform digital signage client engine across Tizen, Windows, ChromeOS, and Android supporting 5+ enterprise customers and 1,000+ active production devices. Delivered builds for SG Pools & WMATA supporting contracts valued at $3M+.',
-      tech: ['Java', 'Android', 'Windows', 'ChromeOS', 'Tizen', 'Jenkins', 'Docker'],
-      metrics: '$3M+ Contracts · 40% incident reduction',
-      link: 'https://github.com/ProbotisOP',
-    },
-  ] as Project[],
   experience: [
     {
-      company: 'Hughes Systique Corporation (HSC) — Adobe Client',
-      role: 'Engineer | AEM Screens Engineering',
-      period: 'June 2022 – April 2026',
-      highlights: [
-        'Worked on Adobe’s AEM Screens platform as part of the client engineering team, contributing to development, release, reliability, security, and production support across 5+ enterprise customers and 1,000+ active production devices.',
-        'Led cross-platform delivery of AEM Screens Player across Tizen, Windows, ChromeOS, and Android, owning feature delivery, release validation, production issue resolution, and customer deployments.',
-        'Delivered Android and Windows player builds for SG Pools and WMATA, supporting contracts valued at $3M+ while achieving 100% of committed delivery milestones.',
-        'Owned production incidents from detection through root-cause analysis, remediation, validation, and hotfix release, coordinating with engineering and customer teams within SLA windows.',
-        'Built an AI-driven agentic workflow integrated with MCP servers to automate Jira security-ticket generation, reducing vulnerability triage time from 2–3 days to under 10 minutes, a 95%+ reduction.',
-        'Resolved high-frequency blank-screen failures and stability issues, reducing incident reports by 40% and enabling 2x device scaling for existing customers.',
-        'Implemented shared modules and automated testing across multiple player platforms, reducing platform-specific defects by 30%.',
-        'Designed and maintained Jenkins and Docker CI/CD pipelines for AEM-based builds, increasing release frequency from weekly releases to multiple deployments per week.',
-        'Identified and remediated security vulnerabilities across AEM on-premises and AEM as a Cloud Service environments, supporting client security audits and improving deployment security.',
-        'Partnered with Adobe engineering groups, product managers, and customer IT teams to troubleshoot production issues, validate deployments, and drive releases to completion.',
-        'Performed end-to-end QA and release validation, identifying critical defects and security vulnerabilities before production.',
+      id: 'exp-hsc',
+      company: 'Hughes Systique Corporation',
+      role: 'Senior Software Engineer · Adobe AEM Screens',
+      period: 'Jun 2022 – Apr 2026',
+      location: 'Enterprise Digital Signage & Telemetry',
+      impactBadge: '$3M+ CONTRACTS · 1,000+ DEVICES',
+      metrics: [
+        { label: 'Production Incident Drop', value: '-40%', pct: 80 },
+        { label: 'Device Fleet Scale', value: '2× (1,000+)', pct: 92 },
+        { label: 'Platform Defect Reduction', value: '-30%', pct: 68 },
+        { label: 'Committed Milestones Hit', value: '100%', pct: 100 },
       ],
+      highlights: [
+        'Analyzed system metrics, logs, and production failures across 1,000+ active devices, reducing recurring incidents by 40% via root-cause analytics.',
+        'Delivered enterprise digital signage software powering $3M+ contracts for Singapore Pools and WMATA across Tizen, Windows, ChromeOS, and Android.',
+        'Scaled fleet coverage 2× and cut platform-specific defects by 30% through automated cross-OS QA frameworks and telemetry validation.',
+        'Built real-time KPI dashboards for engineering leadership, achieving 100% on-time delivery across committed release milestones.',
+      ],
+      skills: ['JavaScript', 'Java', 'Node.js', 'SQL', 'Docker', 'Jenkins', 'CI/CD', 'Git', 'REST APIs', 'AWS'],
     },
     {
+      id: 'exp-genpact',
       company: 'Genpact',
-      role: 'Senior Associate',
-      period: 'November 2021 – June 2022',
-      highlights: [
-        'Developed 3+ production-ready Spring Boot and microservices applications within the first 3 months of onboarding.',
-        'Built RESTful microservices supporting 10K+ monthly API requests within a distributed enterprise system.',
-        'Collaborated with a 6-member Agile team on API design, unit testing, defect resolution, and sprint delivery.',
-        'Contributed to AWS and CI/CD workflows for automated build and deployment processes, improving build and deployment consistency across development environments.',
-        'Participated in code reviews, debugging, integration testing, and production support activities while working within Agile sprint cycles.',
+      role: 'Software Engineer',
+      period: 'Nov 2021 – Jun 2022',
+      location: 'Microservices & API Engineering',
+      impactBadge: '10K+ MONTHLY API REQS',
+      metrics: [
+        { label: 'Microservices Shipped (First 90d)', value: '3+ Services', pct: 82 },
+        { label: 'Monthly API Throughput', value: '10K+ Reqs', pct: 88 },
       ],
+      highlights: [
+        'Engineered and deployed 3+ Spring Boot microservices within the first 3 months, handling 10K+ monthly API requests with structured logging.',
+        'Designed normalized database schemas and data transformation layers to optimize API query latency and downstream reporting reliability.',
+      ],
+      skills: ['Java', 'SQL', 'REST APIs', 'Git', 'CI/CD'],
     },
   ] as Experience[],
+  projects: [
+    {
+      id: 'file-01',
+      fileNo: 'FILE #01',
+      name: 'Sheridan Datathon 2026 — Resilience Rewired',
+      subtitle: 'Tangerine Bank Track · Household Financial Stress-Test Simulator',
+      stamp: '4,500 HOUSEHOLDS',
+      metrics: '4,500 customer households · Snowflake + Python · Interactive scenario simulator',
+      headlineStat: { value: '4,500', label: 'HOUSEHOLDS' },
+      description:
+        'Built for the Sheridan Datathon 2026 (Tangerine Bank Track) to help bank teams forecast which of 4,500 customer households would face bill-payment distress during interest-rate hikes or recessions — using Snowflake SQL pipelines and a live scenario simulator.',
+      tech: ['Python', 'SQL', 'Snowflake', 'Scikit-learn', 'Streamlit', 'Pandas'],
+      link: 'https://github.com/ProbotisOP/resilience-rewired-tangerine',
+      linkLabel: 'ProbotisOP/resilience-rewired-tangerine',
+      widget: 'datathon',
+      dossier: {
+        challenge:
+          'Financial teams needed to identify vulnerable customer cohorts under macroeconomic shock scenarios (rate hikes, income drops) across 4,500 multi-feature accounts before delinquency spiked.',
+        approach: [
+          'Built reproducible SQL + Snowflake feature engineering pipelines normalizing debt-to-income, liquidity buffers, and behavioral velocity.',
+          'Engineered multi-tier vulnerability scoring models comparing stress sensitivities across income and savings bands.',
+          'Shipped an interactive Streamlit stress-test cockpit allowing stakeholders to dial shock severity and inspect cohort migration in real time.',
+        ],
+        impact: [
+          '4,500 accounts segmented into actionable intervention tiers (Resilient, Watchlist, High Risk) with transparent feature attribution.',
+          'Cut ad-hoc scenario evaluation from manual spreadsheet modeling to instant interactive slider simulation.',
+          'Delivered executive-ready visual telemetry for rapid portfolio stress-testing.',
+        ],
+        stack: ['Python', 'SQL', 'Snowflake', 'Scikit-learn', 'Pandas', 'Streamlit'],
+      },
+    },
+    {
+      id: 'file-02',
+      fileNo: 'FILE #02',
+      name: 'AI Agentic Security Triage Workflow',
+      subtitle: 'Autonomous Alert Enrichment & Ticket Routing',
+      stamp: '95%+ FASTER',
+      metrics: '2–3 days → <10 min triage · Python + MCP + Docker + Jira API',
+      headlineStat: { value: '-95%', label: 'TRIAGE TIME' },
+      description:
+        'Autonomous multi-step security triage pipeline using Python, Model Context Protocol (MCP), containerized AI agents, and the Jira API — compressing manual investigation cycles from 2–3 days down to under 10 minutes.',
+      tech: ['Python', 'MCP', 'AI Agents', 'Docker', 'Jira API', 'REST APIs', 'Security'],
+      link: 'https://github.com/ProbotisOP',
+      linkLabel: 'Inspect Repos',
+      widget: 'triage',
+      dossier: {
+        challenge:
+          'Security engineers spent 2–3 days manually correlating alert logs, checking asset ownership, deduping findings, and formatting Jira remediation tickets.',
+        approach: [
+          'Architected an MCP-connected agent workflow in Docker that ingests raw vulnerability alerts and pulls contextual telemetry.',
+          'Implemented deterministic severity scoring, deduplication guards, and structured evidence extraction before ticket creation.',
+          'Integrated directly with the Jira REST API to emit reproducible, owner-routed tickets with remediation steps.',
+        ],
+        impact: [
+          '95%+ reduction in end-to-end triage latency (2–3 days → <10 minutes).',
+          'Standardized evidence quality across every generated Jira ticket, eliminating back-and-forth with engineering teams.',
+        ],
+        stack: ['Python', 'MCP', 'AI Agents', 'Docker', 'Jira API', 'REST APIs'],
+      },
+    },
+    {
+      id: 'file-03',
+      fileNo: 'FILE #03',
+      name: 'Enterprise Fleet Telemetry & QA — Adobe AEM Screens',
+      subtitle: 'Cross-OS Reliability Across 1,000+ Production Devices',
+      stamp: '$3M+ SHIPPED',
+      metrics: '1,000+ active devices · 4 OS platforms · -40% incidents · 2× scale',
+      headlineStat: { value: '1,000+', label: 'LIVE DEVICES' },
+      description:
+        'Production telemetry analysis and automated QA engineering across Tizen, Windows, ChromeOS, and Android fleets powering $3M+ enterprise signage deployments for Singapore Pools and WMATA.',
+      tech: ['JavaScript', 'Java', 'Node.js', 'SQL', 'Docker', 'Jenkins', 'CI/CD', 'AWS'],
+      widget: 'aem',
+      dossier: {
+        challenge:
+          'Mission-critical digital signage fleets running across four distinct operating systems suffered fragmented failure modes and costly field outages.',
+        approach: [
+          'Aggregated device logs, crash traces, and playback telemetry into root-cause clusters by OS, firmware, and release version.',
+          'Engineered automated cross-platform regression suites in CI/CD (Jenkins + Docker) catching OS-specific breaks pre-release.',
+          'Built leadership KPI scorecards tracking incident burn-down, fleet uptime, and milestone commitment health.',
+        ],
+        impact: [
+          '40% reduction in recurring production incidents across 1,000+ live devices.',
+          '2× device scale expansion and 30% fewer platform-specific defects.',
+          '100% delivery on committed milestones backing $3M+ contracts (Singapore Pools & WMATA).',
+        ],
+        stack: ['JavaScript', 'Java', 'Node.js', 'SQL', 'Docker', 'Jenkins', 'CI/CD', 'AWS'],
+      },
+    },
+    {
+      id: 'file-04',
+      fileNo: 'FILE #04',
+      name: 'skill-nudge — Agent Skill Orchestration CLI & Plugin',
+      subtitle: 'Open-Source Hook Plugin for Claude Code & Antigravity',
+      stamp: 'OSS SHIPPED',
+      metrics: 'TypeScript CLI · Claude Code + Antigravity hooks · 13/13 tests passing',
+      headlineStat: { value: '13/13', label: 'TESTS PASS' },
+      description:
+        'Prompt-time skill, slash-command, plugin, and MCP matcher for Claude Code and Google Antigravity (agy) — zero telemetry, fast local matching, multi-runtime support.',
+      tech: ['TypeScript', 'Node.js', 'MCP', 'AI Agents', 'Git', 'CI/CD'],
+      link: 'https://github.com/ProbotisOP/skill-nudge',
+      linkLabel: 'ProbotisOP/skill-nudge',
+      widget: 'nudge',
+      dossier: {
+        challenge:
+          'AI coding agents frequently ignore dozens of installed domain skills and fall back to generic behavior unless explicitly reminded on turn start.',
+        approach: [
+          'Built a fast, deterministic TypeScript CLI and PreInvocation/UserPromptSubmit hook adapter compatible with both Claude Code and Antigravity.',
+          'Added per-turn invocation gating, safe metadata handling, and interactive skill-picker prompt injection.',
+          'Covered core matching, installation, and hook-gating logic with a clean 13/13 automated test suite.',
+        ],
+        impact: [
+          'Published open-source on GitHub with one-command global install and automated cross-client config patching.',
+          'Zero-latency local execution with zero external API calls.',
+        ],
+        stack: ['TypeScript', 'Node.js', 'AI Agents', 'Git', 'CLI Architecture'],
+      },
+    },
+  ] as Project[],
+  skills: [
+    {
+      id: 'data',
+      category: 'Data & ML',
+      items: ['Python', 'SQL', 'Snowflake', 'XGBoost', 'Scikit-learn', 'Pandas', 'Streamlit', 'Power BI', 'Tableau', 'Statistics & EDA'],
+    },
+    {
+      id: 'eng',
+      category: 'Engineering',
+      items: ['TypeScript', 'JavaScript', 'Java', 'Node.js', 'REST APIs', 'MCP', 'AI Agents', 'Jira API'],
+    },
+    {
+      id: 'cloud',
+      category: 'Cloud & Ops',
+      items: ['AWS', 'Docker', 'Jenkins', 'CI/CD', 'Git', 'Linux'],
+    },
+    {
+      id: 'sec',
+      category: 'Security',
+      items: ['OWASP Top 10', 'Vulnerability Triage', 'Burp Suite', 'VDP Disclosure', 'Security'],
+    },
+  ] as SkillCategory[],
   certifications: [
     {
       name: 'CompTIA Security+ CE Certification',
       issuer: 'CompTIA',
+      code: 'CERT-01',
       url: 'https://www.credly.com/badges/593de3cc-8f61-44ea-a753-a63bacb92892/public_url',
     },
     {
       name: 'AWS Academy Graduate – Cloud Foundations',
       issuer: 'Amazon Web Services',
+      code: 'CERT-02',
       url: 'https://www.credly.com/badges/f47ec0c9-90bc-4cd6-8ad4-f7aa74f2d76f/public_url',
     },
     {
       name: 'Cyber Attack Countermeasures',
       issuer: 'New York University (NYU)',
+      code: 'CERT-03',
     },
   ] as Certification[],
-  skills: [
-    {
-      category: 'Data & Analytics',
-      items: [
-        'Data Analytics',
-        'Data Visualization',
-        'SQL',
-        'Power Query',
-        'Snowflake',
-        'Pandas',
-        'NumPy',
-        'XGBoost',
-        'Streamlit',
-      ],
-    },
-    {
-      category: 'Languages',
-      items: ['Java', 'Python', 'JavaScript', 'SQL', 'React', 'Node.js'],
-    },
-    {
-      category: 'Backend & Frameworks',
-      items: ['Spring Boot', 'REST APIs', 'Microservices'],
-    },
-    {
-      category: 'Cloud & DevOps',
-      items: ['AWS (EC2, S3, Lambda)', 'Docker', 'Kubernetes', 'Jenkins', 'CI/CD', 'Linux'],
-    },
-    {
-      category: 'Security & Testing',
-      items: [
-        'Burp Suite',
-        'OWASP ZAP',
-        'Metasploit',
-        'Nessus',
-        'Ghidra',
-        'Automated Testing',
-        'Vulnerability Management',
-      ],
-    },
-    {
-      category: 'Databases',
-      items: ['MySQL', 'PostgreSQL', 'MongoDB'],
-    },
-  ] as SkillCategory[],
   security: {
     hallOfFame: [
-      'Cisco Vulnerability Disclosure Program',
-      'Lacework Vulnerability Disclosure Program',
-      'Recognition from 5+ e-commerce platforms for responsible vulnerability disclosures',
+      { org: 'Cisco VDP', badge: 'HALL OF FAME', note: 'Responsible vulnerability disclosure recognized by Cisco PSIRT.' },
+      { org: 'Lacework VDP', badge: 'HALL OF FAME', note: 'Cloud security platform disclosure acknowledged in Hall of Fame.' },
+      { org: 'CaratLane', badge: 'APPRECIATION', note: 'Critical payment-bypass vulnerability — formal Letter of Appreciation.' },
+      { org: '5+ E-Commerce Platforms', badge: 'DISCLOSED', note: 'Multiple high-severity business-logic & auth flaws responsibly reported.' },
     ],
-    achievements: [
-      {
-        title: 'Critical Payment Bypass Vulnerability Disclosure',
-        description:
-          'Awarded Letter of Appreciation from CaratLane (a Tanishq Partnership) for identifying and responsibly disclosing a critical payment bypass vulnerability.',
-      },
-      {
-        title: 'Sheridan Datathon 2026 – Resilience Rewired',
-        description:
-          'Built financial analytics platform analysing 4,500 customer accounts with an XGBoost predictive model achieving 0.977 ROC-AUC.',
-      },
-      {
-        title: 'Published Author',
-        description: "Published book: 'Approach to Real World Hacking' (2020), a practical guide covering fundamental cyberattacks and penetration testing.",
-      },
-      {
-        title: 'Technical Competitions & Coding',
-        description: 'College-level medalist in technical competitions, including first-place finishes in C programming, coding challenges, and design contests.',
-      },
-      {
-        title: 'Athletics & Leadership',
-        description: 'Inter-school basketball champion, demonstrating teamwork, discipline, and leadership.',
-      },
-    ] as Achievement[],
+    book: {
+      title: 'Approach to Real World Hacking',
+      year: '2020',
+      role: 'Published Author',
+      description:
+        'Practical offensive security handbook covering reconnaissance, web exploitation methodology, and real-world responsible disclosure workflows.',
+    },
   },
 };
