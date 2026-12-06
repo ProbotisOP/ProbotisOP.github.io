@@ -14,17 +14,13 @@ import {
   SparkleCanvas,
 } from './src/components/MangaPrimitives';
 import { MangaVideoReel } from './src/components/MangaVideoReel';
+import { FeaturedBuilds } from './src/components/FeaturedBuilds';
+import { ExperienceArc } from './src/components/ExperienceArc';
 import { SimplePortfolio } from './src/components/SimplePortfolio';
 import { PortfolioView, ViewChooser } from './src/components/ViewChooser';
-import {
-  AemFleetWidget,
-  DatathonWidget,
-  SkillNudgeWidget,
-  TriageWidget,
-} from './src/components/DataWidgets';
 import { sfx } from './src/engine/sfx';
 
-const { personal, heroKpis, education, experience, projects, skills, certifications, security } = RESUME_DATA;
+const { personal, heroKpis, experience, projects, skills, certifications, security } = RESUME_DATA;
 const BASE = import.meta.env.BASE_URL;
 const RESUME_URL = `${BASE}${personal.resume}`;
 const HEADTILT_ART = `${BASE}art/satnam-headtilt-manga.png`;
@@ -38,19 +34,6 @@ const CHAPTERS = [
   { id: 'dossier', num: '04', label: 'Dossier' },
   { id: 'colophon', num: '05', label: 'Contact' },
 ] as const;
-
-const renderWidget = (kind: Project['widget']) => {
-  switch (kind) {
-    case 'datathon':
-      return <DatathonWidget />;
-    case 'triage':
-      return <TriageWidget />;
-    case 'aem':
-      return <AemFleetWidget />;
-    case 'nudge':
-      return <SkillNudgeWidget />;
-  }
-};
 
 function getInitialView(): PortfolioView | null {
   if (typeof window === 'undefined') return null;
@@ -81,6 +64,8 @@ function App() {
   const [openProject, setOpenProject] = useState<Project | null>(null);
   const [skillFilter, setSkillFilter] = useState<string>('all');
   const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
+  const [buildFocus, setBuildFocus] = useState<{ id: string; nonce: number } | null>(null);
+  const [arcFocus, setArcFocus] = useState<{ id: string; nonce: number } | null>(null);
   const [parallax, setParallax] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const [timeStop, setTimeStop] = useState<boolean>(false);
   const [impactKey, setImpactKey] = useState<number>(0);
@@ -176,7 +161,12 @@ function App() {
   const jumpTo = (id: string, withImpact = false) => {
     sfx.inkStroke();
     if (withImpact) fireImpact();
-    const el = document.getElementById(id);
+    let scrollId = id;
+    if (id.startsWith('file-')) {
+      setBuildFocus({ id, nonce: Date.now() });
+      scrollId = 'builds';
+    }
+    const el = document.getElementById(scrollId);
     if (el) el.scrollIntoView({ behavior: calmMotion ? 'auto' : 'smooth', block: 'start' });
   };
 
@@ -400,179 +390,50 @@ function App() {
         {/* ================= LEMO-OPUSCAR ANIMATED MANGA SHOWREEL (1080P · 24FPS) ================= */}
         <MangaVideoReel calmMotion={calmMotion} onJump={(id) => jumpTo(id, true)} />
 
-        {/* ================= CH. 01 — FEATURED BUILDS (INTERACTIVE DATA SPREADS) ================= */}
+        {/* ================= CH. 01 — FEATURED BUILDS (INTERACTIVE SHOWCASE) ================= */}
         <section id="builds" className="mp-chapter" aria-label="Featured projects">
           <div className="mp-ch-head">
             <div className="mp-ch-title-wrap">
               <span className="mp-ch-num">CH. 01</span>
-              <h2 className="mp-ch-title">Featured Builds &amp; Live Data</h2>
+              <h2 className="mp-ch-title">Featured Builds &amp; Live Demos</h2>
               <span className="mp-ch-jp" aria-hidden="true">
                 実証データ
               </span>
             </div>
-            <span className="mp-mono-label">INTERACT WITH CHARTS OR OPEN ANY CASE DOSSIER</span>
+            <span className="mp-mono-label">PICK ANY CASE FILE TO READ THE BRIEF &amp; TRY ITS LIVE DEMO</span>
           </div>
 
-          <div className="mp-spread-list">
-            {projects.map((proj, idx) => {
-              const isHighlighted =
-                !!selectedSkill && proj.tech.some((t) => t.toLowerCase() === selectedSkill.toLowerCase());
-              return (
-                <article
-                  key={proj.id}
-                  id={proj.id}
-                  className={`mp-spread ${idx % 2 === 1 ? 'is-flipped' : ''}`}
-                  style={{ scrollMarginTop: 84 }}
-                >
-                  <MangaPanel
-                    tag={`${proj.fileNo} // CASE BRIEF`}
-                    slant={idx % 2 === 0 ? 'left' : 'right'}
-                    wipeDir={idx % 2 === 0 ? 'left' : 'right'}
-                    calmMotion={calmMotion}
-                    className={`mp-spread-story ${isHighlighted ? 'is-highlighted' : ''}`}
-                  >
-                    <div>
-                      <div className="mp-spread-top">
-                        <div>
-                          <span className="mp-mono-label">{proj.metrics}</span>
-                          <h3 className="mp-project-title">{proj.name}</h3>
-                          <p className="mp-project-sub">{proj.subtitle}</p>
-                        </div>
-                        <DossierStamp text={proj.stamp} />
-                      </div>
-                      <p className="mp-project-desc" style={{ marginTop: 14 }}>
-                        {proj.description}
-                      </p>
-                    </div>
-
-                    <div>
-                      <div className="mp-chip-row" style={{ marginBottom: 14 }}>
-                        {proj.tech.map((t) => (
-                          <span
-                            key={t}
-                            className={`mp-chip ${
-                              selectedSkill && t.toLowerCase() === selectedSkill.toLowerCase() ? 'is-match' : ''
-                            }`}
-                          >
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-
-                      <div className="mp-project-foot">
-                        <button type="button" className="mp-btn-ink mp-btn-sm" onClick={() => setOpenProject(proj)}>
-                          OPEN CASE DOSSIER ▸
-                        </button>
-                        {proj.link && (
-                          <a
-                            href={proj.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="mp-btn-paper mp-btn-sm"
-                          >
-                            {proj.linkLabel || 'Source'} ↗
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  </MangaPanel>
-
-                  <MangaPanel
-                    tag={`${proj.fileNo} // INTERACTIVE EXHIBIT`}
-                    tone={idx % 2 === 0 ? 'line' : 'light'}
-                    wipeDir={idx % 2 === 0 ? 'right' : 'left'}
-                    calmMotion={calmMotion}
-                    className="mp-spread-widget"
-                  >
-                    {renderWidget(proj.widget)}
-                  </MangaPanel>
-                </article>
-              );
-            })}
-          </div>
+          <FeaturedBuilds
+            projects={projects}
+            calmMotion={calmMotion}
+            selectedSkill={selectedSkill}
+            onSelectSkill={setSelectedSkill}
+            onOpenDossier={setOpenProject}
+            externalFocus={buildFocus}
+          />
         </section>
 
-        {/* ================= CH. 02 — EXPERIENCE ARC & EDUCATION ================= */}
-        <section id="experience" className="mp-chapter" aria-label="Experience and education">
+        {/* ================= CH. 02 — INTERACTIVE CAREER ARC ================= */}
+        <section id="experience" className="mp-chapter" aria-label="Interactive career timeline and education">
           <div className="mp-ch-head">
             <div className="mp-ch-title-wrap">
               <span className="mp-ch-num">CH. 02</span>
-              <h2 className="mp-ch-title">Experience Arc &amp; Education</h2>
+              <h2 className="mp-ch-title">Career Arc &amp; Education</h2>
               <span className="mp-ch-jp" aria-hidden="true">
                 経歴記録
               </span>
             </div>
-            <span className="mp-mono-label">3+ YEARS ENTERPRISE ENGINEERING · ANALYTICS SPECIALIZATION</span>
+            <span className="mp-mono-label">CLICK ANY MILESTONE TO CONNECT THE DOTS · 2020 → PRESENT</span>
           </div>
 
-          <div className="mp-exp-layout">
-            <div className="mp-timeline">
-              {experience.map((role) => {
-                const isHighlighted =
-                  !!selectedSkill && role.skills.some((s) => s.toLowerCase() === selectedSkill.toLowerCase());
-                return (
-                  <MangaPanel
-                    key={role.id}
-                    id={role.id}
-                    tag={role.period}
-                    calmMotion={calmMotion}
-                    className={`mp-exp-card ${isHighlighted ? 'is-highlighted' : ''}`}
-                  >
-                    <div className="mp-exp-head">
-                      <div>
-                        <h3>{role.company}</h3>
-                        <p className="mp-exp-role">{role.role}</p>
-                      </div>
-                      <DossierStamp text={role.impactBadge} variant="ink" />
-                    </div>
-
-                    <div className="mp-exp-metrics">
-                      {role.metrics.map((m) => (
-                        <div key={m.label} className="dw-bar-row">
-                          <div className="dw-bar-meta">
-                            <span>{m.label}</span>
-                            <span className="dw-num is-spot-txt">{m.value}</span>
-                          </div>
-                          <div className="dw-bar-track">
-                            <div className="dw-bar-fill is-spot" style={{ width: `${m.pct}%` }} />
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-
-                    <ul className="mp-exp-bullets">
-                      {role.highlights.map((h, i) => (
-                        <li key={i}>{h}</li>
-                      ))}
-                    </ul>
-                  </MangaPanel>
-                );
-              })}
-            </div>
-
-            <aside className="mp-edu-stack">
-              <MangaPanel tag="EDUCATION" tone="light" calmMotion={calmMotion}>
-                {education.map((edu) => (
-                  <div key={edu.degree} className="mp-edu-item">
-                    <span className="mp-mono-label">
-                      {edu.school} · {edu.year}
-                    </span>
-                    <h4>{edu.degree}</h4>
-                    {edu.note && <p>{edu.note}</p>}
-                  </div>
-                ))}
-              </MangaPanel>
-
-              <MangaPanel tag="PROFILE PLATE" tone="line" calmMotion={calmMotion} className="mp-fullbody-panel">
-                <span className="mp-mono-label">DATA × ENGINEERING × SECURITY</span>
-                <img
-                  src={FULLBODY_ART}
-                  alt="Full-body halftone manga illustration of Satnam Singh"
-                  className="mp-fullbody-img"
-                />
-              </MangaPanel>
-            </aside>
-          </div>
+          <ExperienceArc
+            calmMotion={calmMotion}
+            selectedSkill={selectedSkill}
+            onSelectSkill={setSelectedSkill}
+            onJump={jumpTo}
+            fullbodyArt={FULLBODY_ART}
+            externalFocus={arcFocus}
+          />
         </section>
 
         {/* ================= CH. 03 — SKILLS CROSS-LINK MATRIX ================= */}
@@ -640,7 +501,15 @@ function App() {
                   </button>
                 ))}
                 {matchedEvidence.roles.map((r) => (
-                  <button key={r.id} type="button" className="mp-btn-ink mp-btn-sm" onClick={() => jumpTo(r.id)}>
+                  <button
+                    key={r.id}
+                    type="button"
+                    className="mp-btn-ink mp-btn-sm"
+                    onClick={() => {
+                      setArcFocus({ id: r.id, nonce: Date.now() });
+                      jumpTo('experience');
+                    }}
+                  >
                     {r.company.split(' ')[0]} ↗
                   </button>
                 ))}

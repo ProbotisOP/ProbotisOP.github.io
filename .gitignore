@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local Lemo-Opuscar film source/master workspace
+village-to-tech/

@@ -30,8 +30,7 @@ export const DatathonWidget: React.FC = () => {
   const resilient = Math.max(0, 4500 - highRisk - watchList);
   const highRiskPct = ((highRisk / 4500) * 100).toFixed(1);
 
-  const activePreset =
-    STRESS_PRESETS.find((p) => Math.abs(p.shock - shock) <= 6) || null;
+  const activePreset = STRESS_PRESETS.find((p) => Math.abs(p.shock - shock) <= 6) || null;
   const scenarioTitle =
     shock <= 22 ? 'Normal Economy' : shock <= 62 ? 'Rate Hike (+2.5%)' : 'Severe Recession Shock';
 
@@ -45,15 +44,8 @@ export const DatathonWidget: React.FC = () => {
   return (
     <div className="dw-wrap">
       <div className="dw-head">
-        <span className="mp-mono-label">SHERIDAN DATATHON 2026 · TANGERINE BANK TRACK</span>
-        <span className="dw-badge-spot">4,500 HOUSEHOLDS</span>
-      </div>
-
-      <div className="dw-brief-box">
-        <p>
-          <strong>What this tool does:</strong> Helps bank teams spot which customer households would struggle to pay
-          bills <em>before</em> interest rates rise. Click an economic scenario to test the model live:
-        </p>
+        <span className="mp-mono-label">PICK A SCENARIO TO STRESS-TEST 4,500 HOUSEHOLDS</span>
+        <span className="dw-badge-spot">{highRiskPct}% AT RISK</span>
       </div>
 
       <div className="dw-preset-row" role="group" aria-label="Economic stress test presets">
@@ -78,26 +70,23 @@ export const DatathonWidget: React.FC = () => {
 
       <div className="dw-verdict" role="status">
         Under <strong>{scenarioTitle}</strong>,{' '}
-        <strong className="is-spot-txt">
-          {highRisk.toLocaleString()} of 4,500 households ({highRiskPct}%)
-        </strong>{' '}
-        enter high financial distress and need early bank outreach.
+        <strong className="is-spot-txt">{highRisk.toLocaleString()} households</strong> need early bank support.
       </div>
 
       <div className="dw-roc-box">
         <div className="dw-legend" aria-label="Chart legend">
           <span>
-            <i className="dw-dot is-safe" /> Safe (Healthy Savings)
+            <i className="dw-dot is-safe" /> Safe
           </span>
           <span>
-            <i className="dw-dot is-watch" /> Tight Budget
+            <i className="dw-dot is-watch" /> Watchlist
           </span>
           <span>
             <i className="dw-dot is-risk" /> High Distress
           </span>
         </div>
-        <svg viewBox="0 0 280 134" className="dw-svg" role="img" aria-label="Interactive scatter plot of customer debt load versus savings cushion across 4,500 bank households">
-          <rect x="28" y="20" width="232" height="96" fill="url(#tone-light)" opacity="0.45" />
+        <svg viewBox="0 0 280 132" className="dw-svg" role="img" aria-label="Scatter plot of debt load versus savings cushion">
+          <rect x="28" y="18" width="232" height="98" fill="url(#tone-light)" opacity="0.45" />
           <polygon
             points={`28,${toY(boundaryY0).toFixed(1)} 260,${toY(boundaryY1).toFixed(1)} 260,116 28,116`}
             fill="url(#tone-spot)"
@@ -111,8 +100,7 @@ export const DatathonWidget: React.FC = () => {
             strokeWidth="2.2"
             strokeDasharray="5 4"
           />
-
-          <line x1="28" y1="20" x2="28" y2="116" stroke="currentColor" strokeWidth="2" />
+          <line x1="28" y1="18" x2="28" y2="116" stroke="currentColor" strokeWidth="2" />
           <line x1="28" y1="116" x2="260" y2="116" stroke="currentColor" strokeWidth="2" />
 
           {SAMPLE_ACCOUNTS.map((pt, idx) => {
@@ -124,7 +112,7 @@ export const DatathonWidget: React.FC = () => {
                 key={idx}
                 cx={toX(pt.dti)}
                 cy={toY(pt.liq)}
-                r={isHigh ? 4 : 3.1}
+                r={isHigh ? 4 : 3}
                 fill={isHigh ? 'var(--spot)' : isWatch ? 'var(--paper)' : 'var(--ink)'}
                 stroke="var(--ink)"
                 strokeWidth="1.4"
@@ -132,15 +120,15 @@ export const DatathonWidget: React.FC = () => {
             );
           })}
 
-          <text x="144" y="130" textAnchor="middle" className="dw-axis-txt">
-            HIGHER MONTHLY DEBT LOAD →
+          <text x="144" y="129" textAnchor="middle" className="dw-axis-txt">
+            HIGHER DEBT LOAD →
           </text>
           <text x="12" y="68" textAnchor="middle" transform="rotate(-90 12 68)" className="dw-axis-txt">
-            SAVINGS CUSHION ↑
+            SAVINGS ↑
           </text>
-          <rect x="132" y="24" width="124" height="17" fill="var(--paper)" stroke="var(--ink)" strokeWidth="1.2" />
-          <text x="194" y="35.5" textAnchor="middle" className="dw-callout-txt">
-            STRESS LEVEL: {shock}%
+          <rect x="144" y="22" width="112" height="16" fill="var(--paper)" stroke="var(--ink)" strokeWidth="1.2" />
+          <text x="200" y="33" textAnchor="middle" className="dw-callout-txt">
+            SHOCK: {shock}%
           </text>
         </svg>
       </div>
@@ -148,9 +136,9 @@ export const DatathonWidget: React.FC = () => {
       <div className="dw-control">
         <div className="dw-control-row">
           <label htmlFor="shock-slider" className="mp-mono-label">
-            FINE-TUNE STRESS SEVERITY: <strong>{shock}%</strong>
+            CUSTOM SHOCK SEVERITY: <strong>{shock}%</strong>
           </label>
-          <span className="mp-mono-label">DRAG OR CLICK PRESETS ABOVE</span>
+          <span className="mp-mono-label">SAFE {resilient.toLocaleString()} · WATCH {watchList.toLocaleString()}</span>
         </div>
         <input
           id="shock-slider"
@@ -166,36 +154,13 @@ export const DatathonWidget: React.FC = () => {
           aria-label="Economic stress severity slider"
         />
       </div>
-
-      <div className="dw-bars">
-        {[
-          { name: 'Financially Safe', count: resilient, cls: 'is-ink-soft' },
-          { name: 'Tight Budget (Watchlist)', count: watchList, cls: 'is-hatch' },
-          { name: 'High Distress — Needs Support', count: highRisk, cls: 'is-spot' },
-        ].map((row) => {
-          const pct = ((row.count / 4500) * 100).toFixed(1);
-          return (
-            <div key={row.name} className="dw-bar-row">
-              <div className="dw-bar-meta">
-                <span>{row.name}</span>
-                <span className="dw-num">
-                  {row.count.toLocaleString()} ({pct}%)
-                </span>
-              </div>
-              <div className="dw-bar-track">
-                <div className={`dw-bar-fill ${row.cls}`} style={{ width: `${pct}%` }} />
-              </div>
-            </div>
-          );
-        })}
-      </div>
     </div>
   );
 };
 
 const TRIAGE_STAGES = [
   { code: '01', name: 'INGEST ALERT', detail: 'CVE + payload parsed', ms: '0.4s' },
-  { code: '02', name: 'MCP ENRICH', detail: 'Asset owner + logs fetched', ms: '2.1s' },
+  { code: '02', name: 'MCP ENRICH', detail: 'Owner + asset logs fetched', ms: '2.1s' },
   { code: '03', name: 'RISK SCORE', detail: 'Deduped · P1 Critical', ms: '3.6s' },
   { code: '04', name: 'JIRA ROUTE', detail: 'Ticket #SEC-419 filed', ms: '4.8s' },
 ];
@@ -227,14 +192,14 @@ export const TriageWidget: React.FC = () => {
   return (
     <div className="dw-wrap">
       <div className="dw-head">
-        <span className="mp-mono-label">LATENCY COMPRESSION</span>
-        <span className="dw-badge-spot">-95%+ CUT</span>
+        <span className="mp-mono-label">BEFORE VS. AFTER TRIAGE SPEED</span>
+        <span className="dw-badge-spot">-95%+ FASTER</span>
       </div>
 
       <div className="dw-compare">
         <div className="dw-bar-row">
           <div className="dw-bar-meta">
-            <span>Manual Security Triage</span>
+            <span>Manual Security Investigation</span>
             <span className="dw-num">2–3 DAYS</span>
           </div>
           <div className="dw-bar-track">
@@ -243,11 +208,11 @@ export const TriageWidget: React.FC = () => {
         </div>
         <div className="dw-bar-row">
           <div className="dw-bar-meta">
-            <span>MCP Agent Pipeline</span>
+            <span>Autonomous MCP Agent Pipeline</span>
             <span className="dw-num is-spot-txt">&lt;10 MIN</span>
           </div>
           <div className="dw-bar-track">
-            <div className="dw-bar-fill is-spot" style={{ width: '5%' }} />
+            <div className="dw-bar-fill is-spot" style={{ width: '6%' }} />
           </div>
         </div>
       </div>
@@ -259,7 +224,7 @@ export const TriageWidget: React.FC = () => {
           return (
             <div key={st.code} className={`dw-stage ${done ? 'is-done' : ''} ${active ? 'is-active' : ''}`}>
               <div className="dw-stage-top">
-                <span>{st.code}</span>
+                <span>STEP {st.code}</span>
                 <span>{done ? st.ms : '—'}</span>
               </div>
               <strong>{st.name}</strong>
@@ -270,10 +235,10 @@ export const TriageWidget: React.FC = () => {
       </div>
 
       <div className="dw-sim-foot">
-        <button type="button" className="mp-btn-ink mp-btn-sm" onClick={runSim} disabled={running}>
-          {running ? 'RUNNING AGENT...' : 'SIMULATE ALERT ▸'}
+        <button type="button" className="mp-btn-spot mp-btn-sm" onClick={runSim} disabled={running}>
+          {running ? 'RUNNING AGENT...' : 'SIMULATE LIVE ALERT ▸'}
         </button>
-        {step >= TRIAGE_STAGES.length && <span className="mp-stamp mp-stamp-spot mp-stamp-sm">TICKET FILED ✓</span>}
+        {step >= TRIAGE_STAGES.length && <span className="mp-stamp mp-stamp-spot mp-stamp-sm">JIRA FILED ✓</span>}
       </div>
     </div>
   );
@@ -281,33 +246,63 @@ export const TriageWidget: React.FC = () => {
 
 type OsKey = 'ALL' | 'Tizen' | 'Windows' | 'ChromeOS' | 'Android';
 
-const OS_MAP: Record<Exclude<OsKey, 'ALL'>, { cells: number; count: string; note: string }> = {
-  Tizen: { cells: 16, count: '320+ displays', note: 'Smart Signage SSP · WMATA & retail walls' },
-  Windows: { cells: 14, count: '280+ players', note: 'Enterprise kiosks · automated health agents' },
-  ChromeOS: { cells: 10, count: '200+ kiosks', note: 'Managed Chrome fleet · zero-touch updates' },
-  Android: { cells: 10, count: '200+ endpoints', note: 'Commercial SoC boards · crash-log triage' },
+const OS_DATA: Record<
+  OsKey,
+  { devices: string; sharePct: number; incidentDrop: string; focus: string; clients: string }
+> = {
+  ALL: {
+    devices: '1,000+ Live Devices',
+    sharePct: 100,
+    incidentDrop: '-40% Incidents',
+    focus: 'Unified log clustering + Jenkins/Docker cross-OS QA across all 4 production platforms.',
+    clients: '$3M+ contracts · Singapore Pools & WMATA',
+  },
+  Tizen: {
+    devices: '320+ Displays (32%)',
+    sharePct: 32,
+    incidentDrop: '-44% Crashes',
+    focus: 'Samsung Smart Signage SSP playback watchdog & firmware-regression telemetry.',
+    clients: 'Transit & high-traffic retail walls (WMATA)',
+  },
+  Windows: {
+    devices: '280+ Players (28%)',
+    sharePct: 28,
+    incidentDrop: '-38% Outages',
+    focus: 'Automated health-check agents catching memory leaks before field downtime.',
+    clients: 'Enterprise kiosk & branch deployments',
+  },
+  ChromeOS: {
+    devices: '200+ Kiosks (20%)',
+    sharePct: 20,
+    incidentDrop: '-35% Regressions',
+    focus: 'Zero-touch managed OS update verification inside CI/CD release gates.',
+    clients: 'Singapore Pools retail signage fleet',
+  },
+  Android: {
+    devices: '200+ Endpoints (20%)',
+    sharePct: 20,
+    incidentDrop: '-42% Field Bugs',
+    focus: 'Commercial SoC crash-trace aggregation & automated nightly soak testing.',
+    clients: 'Distributed commercial signage endpoints',
+  },
 };
 
-const FLEET_CELLS: Exclude<OsKey, 'ALL'>[] = [
-  ...Array(16).fill('Tizen'),
-  ...Array(14).fill('Windows'),
-  ...Array(10).fill('ChromeOS'),
-  ...Array(10).fill('Android'),
+const OS_SHARE: { os: Exclude<OsKey, 'ALL'>; pct: number; devices: string }[] = [
+  { os: 'Tizen', pct: 32, devices: '320+' },
+  { os: 'Windows', pct: 28, devices: '280+' },
+  { os: 'ChromeOS', pct: 20, devices: '200+' },
+  { os: 'Android', pct: 20, devices: '200+' },
 ];
 
 export const AemFleetWidget: React.FC = () => {
   const [selectedOs, setSelectedOs] = useState<OsKey>('ALL');
-
-  const activeInfo =
-    selectedOs === 'ALL'
-      ? { count: '1,000+ live devices', note: '-40% recurring incidents · 2× fleet scale · $3M+ contracts' }
-      : OS_MAP[selectedOs];
+  const active = OS_DATA[selectedOs];
 
   return (
     <div className="dw-wrap">
       <div className="dw-head">
-        <span className="mp-mono-label">FLEET TELEMETRY MATRIX (1 CELL = 20 DEVICES)</span>
-        <span className="dw-badge-ink">4 OS PLATFORMS</span>
+        <span className="mp-mono-label">SELECT AN OS TO INSPECT FLEET RELIABILITY</span>
+        <span className="dw-badge-spot">{active.incidentDrop}</span>
       </div>
 
       <div className="dw-os-tabs" role="tablist" aria-label="Filter device operating systems">
@@ -323,105 +318,135 @@ export const AemFleetWidget: React.FC = () => {
               sfx.dataTick(os === 'ALL' ? 1.0 : 1.15);
             }}
           >
-            {os}
+            {os === 'ALL' ? 'ALL 4 OS' : os}
           </button>
         ))}
       </div>
 
-      <div className="dw-fleet-grid" aria-hidden="true">
-        {FLEET_CELLS.map((os, i) => {
-          const lit = selectedOs === 'ALL' || selectedOs === os;
-          const isHot = lit && (i === 4 || i === 19 || i === 33 || i === 44);
-          return <span key={i} className={`dw-cell ${lit ? 'is-lit' : ''} ${isHot ? 'is-spot' : ''}`} title={os} />;
+      {/* Clear OS Distribution Bars (replaces confusing unlabeled black squares) */}
+      <div className="dw-bars">
+        {OS_SHARE.map((row) => {
+          const isFocus = selectedOs === 'ALL' || selectedOs === row.os;
+          return (
+            <button
+              key={row.os}
+              type="button"
+              className={`dw-os-row-btn ${selectedOs === row.os ? 'is-selected' : ''} ${!isFocus ? 'is-dim' : ''}`}
+              onClick={() => {
+                setSelectedOs(selectedOs === row.os ? 'ALL' : row.os);
+                sfx.dataTick(1.1);
+              }}
+            >
+              <div className="dw-bar-meta">
+                <span>{row.os}</span>
+                <span className="dw-num">
+                  {row.devices} ({row.pct}%)
+                </span>
+              </div>
+              <div className="dw-bar-track">
+                <div
+                  className={`dw-bar-fill ${selectedOs === row.os ? 'is-spot' : 'is-ink-soft'}`}
+                  style={{ width: `${row.pct * 2.6}%` }}
+                />
+              </div>
+            </button>
+          );
         })}
       </div>
 
-      <div className="dw-fleet-readout">
-        <strong>{activeInfo.count}</strong>
-        <span>{activeInfo.note}</span>
+      <div className="dw-verdict" role="status">
+        <strong>{active.devices}</strong> — {active.focus}{' '}
+        <span className="mp-mono-label" style={{ display: 'block', marginTop: 4 }}>
+          {active.clients}
+        </span>
       </div>
     </div>
   );
 };
 
-const CURIOSITY_BUILDS = [
+const NUDGE_DEMOS = [
   {
-    name: 'EDAForge',
-    role: 'CREATOR · PYTHON',
-    cmd: 'edaforge profile dataset.csv --local',
-    tags: ['Python', 'Local-First EDA', 'Anomaly Profiling'],
-    url: 'https://github.com/ProbotisOP/EDAForge',
+    id: 'sec',
+    label: 'Security Audit Prompt',
+    prompt: 'nudge match "audit auth flow & threat model"',
+    matched: ['threat-modeling (94%)', 'owasp-top-10 (88%)', 'jwt-handling (81%)'],
+    meta: '3.2ms local · 0 API calls · 13/13 tests pass',
   },
   {
-    name: 'skill-nudge',
-    role: 'CREATOR · TYPESCRIPT',
-    cmd: 'nudge match "audit auth flow & threat model"',
-    tags: ['Claude Code', 'Antigravity', '13/13 Tests'],
-    url: 'https://github.com/ProbotisOP/skill-nudge',
+    id: 'data',
+    label: 'Data Profiling Prompt',
+    prompt: 'nudge match "profile messy csv for anomalies"',
+    matched: ['EDAForge (96%)', 'sql-analytics (84%)', 'data-viz (78%)'],
+    meta: '2.8ms local · 0 API calls · Claude Code + Antigravity',
   },
   {
-    name: 'agy-hud',
-    role: 'CONTRIBUTOR · 8★ JS',
-    cmd: 'agy-hud --status context quota git-branch',
-    tags: ['Contributor', 'Terminal HUD', 'Antigravity CLI'],
-    url: 'https://github.com/JS-banana/agy-hud',
+    id: 'deploy',
+    label: 'CLI Workflow Prompt',
+    prompt: 'nudge match "review PR diff before deploy"',
+    matched: ['differential-review (93%)', 'security-hardening (85%)'],
+    meta: '3.1ms local · 0 API calls · PreInvocation hook active',
   },
-  {
-    name: 'resilience-rewired',
-    role: 'DATATHON · 4,500 ACCTS',
-    cmd: 'streamlit run resilience_engine.py',
-    tags: ['Snowflake', 'Python', '4,500 Accounts'],
-    url: 'https://github.com/ProbotisOP/resilience-rewired-tangerine',
-  },
+];
+
+const OTHER_OSS = [
+  { name: 'EDAForge', note: 'Python automated EDA', url: 'https://github.com/ProbotisOP/EDAForge' },
+  { name: 'agy-hud', note: 'Terminal HUD (8★)', url: 'https://github.com/JS-banana/agy-hud' },
 ];
 
 export const SkillNudgeWidget: React.FC = () => {
   const [idx, setIdx] = useState(0);
-  const current = CURIOSITY_BUILDS[idx];
+  const current = NUDGE_DEMOS[idx];
 
   return (
     <div className="dw-wrap">
       <div className="dw-head">
-        <span className="mp-mono-label">CURIOSITY BUILDS &amp; OSS REPOS</span>
-        <span className="dw-badge-spot">{current.role}</span>
+        <span className="mp-mono-label">TEST A PROMPT AGAINST SKILL-NUDGE</span>
+        <span className="dw-badge-spot">&lt;4ms LOCAL</span>
       </div>
 
-      <div className="dw-os-tabs">
-        {CURIOSITY_BUILDS.map((b, i) => (
+      <div className="dw-os-tabs" role="tablist" aria-label="Sample prompts for skill-nudge">
+        {NUDGE_DEMOS.map((d, i) => (
           <button
-            key={b.name}
+            key={d.id}
             type="button"
+            role="tab"
+            aria-selected={idx === i}
             className={`dw-tab ${idx === i ? 'is-active' : ''}`}
             onClick={() => {
               setIdx(i);
               sfx.dataTick(1 + i * 0.08);
             }}
           >
-            {b.name}
+            {d.label}
           </button>
         ))}
       </div>
 
       <div className="dw-term">
         <div className="dw-term-line">
-          <span className="dw-term-prompt">&gt;</span> {current.cmd}
+          <span className="dw-term-prompt">&gt;</span> {current.prompt}
         </div>
         <div className="dw-term-out">
-          <span className="mp-mono-label">[{current.name}] SHIPPED CAPABILITIES:</span>
+          <span className="mp-mono-label">MATCHED SKILLS ({current.meta}):</span>
           <div className="mp-chip-row">
-            {current.tags.map((s) => (
-              <span key={s} className="mp-chip is-spot">
-                {s}
+            {current.matched.map((m) => (
+              <span key={m} className="mp-chip is-spot">
+                {m}
               </span>
             ))}
           </div>
         </div>
       </div>
 
-      <div className="dw-sim-foot">
-        <a href={current.url} target="_blank" rel="noopener noreferrer" className="mp-btn-paper mp-btn-sm">
-          OPEN {current.name.toUpperCase()} ON GITHUB ↗
-        </a>
+      <div className="dw-oss-also">
+        <span className="mp-mono-label">ALSO BUILT / CONTRIBUTED:</span>
+        <div className="dw-oss-links">
+          {OTHER_OSS.map((repo) => (
+            <a key={repo.name} href={repo.url} target="_blank" rel="noopener noreferrer" className="mp-btn-paper mp-btn-sm">
+              {repo.name} · {repo.note} ↗
+            </a>
+          ))}
+        </div>
       </div>
     </div>
   );

@@ -16,11 +16,11 @@ interface ReelChapter {
 }
 
 const REEL_CHAPTERS: ReelChapter[] = [
-  { id: 'ch0', num: '00', label: 'Cover Spread', start: 0.0, end: 3.25, target: 'cover', blurb: 'Data Analyst · Engineering & ML' },
-  { id: 'ch1', num: '01', label: 'Tangerine Datathon', start: 3.25, end: 6.05, target: 'file-01', blurb: '4,500-account stress simulator' },
-  { id: 'ch2', num: '02', label: 'AI Security Triage', start: 6.05, end: 8.65, target: 'file-02', blurb: '2–3 days cut to <10 min via MCP' },
-  { id: 'ch3', num: '03', label: '1,000+ Device Fleet', start: 8.65, end: 13.45, target: 'file-03', blurb: '-40% incidents · $3M+ contracts' },
-  { id: 'ch4', num: '04', label: 'Open-Source Builds', start: 13.45, end: 18.5, target: 'file-04', blurb: 'EDAForge · skill-nudge · agy-hud' },
+  { id: 'ch0', num: '01–02', label: 'CMD & Free Period', start: 0.0, end: 9.23, target: 'cover', blurb: 'Shocked by CMD · Sneaking to lab' },
+  { id: 'ch1', num: '03–04', label: 'Copy → "HECKER!"', start: 9.23, end: 18.46, target: 'builds', blurb: 'Back-page commands · Classmates teasing' },
+  { id: 'ch2', num: '05–06', label: 'Code → Data is King', start: 18.46, end: 27.69, target: 'experience', blurb: 'College code · First job epiphany' },
+  { id: 'ch3', num: '07–08', label: 'Canada & Dashboards', start: 27.69, end: 36.92, target: 'skills', blurb: 'Data Analytics · Numbers → dashboards' },
+  { id: 'ch4', num: '09', label: 'The Motto', start: 36.92, end: 49.23, target: 'builds', blurb: 'Torture the data until it confesses' },
 ];
 
 export const MangaVideoReel: React.FC<{
@@ -31,7 +31,7 @@ export const MangaVideoReel: React.FC<{
   const [playing, setPlaying] = useState<boolean>(!calmMotion);
   const [muted, setMuted] = useState<boolean>(true);
   const [currentTime, setCurrentTime] = useState<number>(0);
-  const [duration, setDuration] = useState<number>(18);
+  const [duration, setDuration] = useState<number>(49.23);
 
   useEffect(() => {
     const v = videoRef.current;
@@ -90,11 +90,11 @@ export const MangaVideoReel: React.FC<{
   const pct = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
 
   return (
-    <section className="mp-reel-wrap" aria-label="18-second animated manga portfolio showreel">
+    <section className="mp-reel-wrap" aria-label="49-second 9-chapter animated manga origin story trailer">
       <div className="mp-reel-head">
         <div className="mp-burst-title">
-          <span className="mp-ch-num">MOTION REEL</span>
-          <span className="mp-mono-label">18-SEC ANIMATED PORTFOLIO TRAILER · 1080P 24FPS · WITH SOUND DESIGN</span>
+          <span className="mp-ch-num">ORIGIN TRAILER</span>
+          <span className="mp-mono-label">49-SEC · 9-CHAPTER MANGA ORIGIN TRAILER · 1080P 24FPS · WITH SOUND DESIGN</span>
         </div>
         <div className="mp-reel-head-actions">
           <button
@@ -115,8 +115,8 @@ export const MangaVideoReel: React.FC<{
       </div>
 
       <div className="mp-reel-frame">
-        <span className="mp-panel-tag">SHOWREEL // 漫画映像</span>
-        <div className="mp-reel-stage" onClick={togglePlay} role="button" tabIndex={0} aria-label="Play or pause portfolio showreel" onKeyDown={(e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); togglePlay(); } }}>
+        <span className="mp-panel-tag">ORIGIN TRAILER // 漫画予告</span>
+        <div className="mp-reel-stage" onClick={togglePlay} role="button" tabIndex={0} aria-label="Play or pause origin story trailer" onKeyDown={(e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); togglePlay(); } }}>
           <video
             ref={videoRef}
             src={VIDEO_SRC}
@@ -128,13 +128,13 @@ export const MangaVideoReel: React.FC<{
             preload="metadata"
             className="mp-reel-video"
             onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
-            onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || 18)}
+            onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || 49.23)}
             onPlay={() => setPlaying(true)}
             onPause={() => setPlaying(false)}
           />
           {!playing && (
             <div className="mp-reel-play-badge" aria-hidden="true">
-              <span>▸ PLAY SHOWREEL</span>
+              <span>▸ PLAY TRAILER</span>
             </div>
           )}
           <div className="mp-reel-hud" aria-hidden="true">
