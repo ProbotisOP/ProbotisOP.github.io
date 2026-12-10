@@ -1,16 +1,13 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import gsap from 'gsap';
+import React, { useEffect, useMemo, useState } from 'react';
 import { RESUME_DATA } from './constants';
 import { Project } from './types';
 import { AccessibilitySuite } from './src/components/AccessibilitySuite';
 import {
-  BoilingFocusCanvas,
   DossierStamp,
   DotWipeDrawer,
   HalftoneDefs,
   ImpactFrameOverlay,
   MangaPanel,
-  MangaSfx,
   SparkleCanvas,
 } from './src/components/MangaPrimitives';
 import { MangaVideoReel } from './src/components/MangaVideoReel';
@@ -18,12 +15,14 @@ import { FeaturedBuilds } from './src/components/FeaturedBuilds';
 import { ExperienceArc } from './src/components/ExperienceArc';
 import { SimplePortfolio } from './src/components/SimplePortfolio';
 import { PortfolioView, ViewChooser } from './src/components/ViewChooser';
+import { ParticleBackground } from './src/components/ParticleBackground';
+import { FooterMarquee, ScrambleHero } from './src/components/ScrambleHero';
+import { DrawerSection, InfoDrawer } from './src/components/InfoDrawer';
 import { sfx } from './src/engine/sfx';
 
 const { personal, heroKpis, experience, projects, skills, certifications, security } = RESUME_DATA;
 const BASE = import.meta.env.BASE_URL;
 const RESUME_URL = `${BASE}${personal.resume}`;
-const HEADTILT_ART = `${BASE}art/satnam-headtilt-manga.png`;
 const FULLBODY_ART = `${BASE}art/satnam-fullbody-manga.png`;
 
 const CHAPTERS = [
@@ -62,15 +61,20 @@ function App() {
   const [scrollPct, setScrollPct] = useState<number>(0);
   const [copiedEmail, setCopiedEmail] = useState<boolean>(false);
   const [openProject, setOpenProject] = useState<Project | null>(null);
+  const [drawerOpen, setDrawerOpen] = useState<boolean>(false);
+  const [drawerSection, setDrawerSection] = useState<DrawerSection>('menu');
   const [skillFilter, setSkillFilter] = useState<string>('all');
   const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
   const [buildFocus, setBuildFocus] = useState<{ id: string; nonce: number } | null>(null);
   const [arcFocus, setArcFocus] = useState<{ id: string; nonce: number } | null>(null);
-  const [parallax, setParallax] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
-  const [timeStop, setTimeStop] = useState<boolean>(false);
   const [impactKey, setImpactKey] = useState<number>(0);
   const [pageShake, setPageShake] = useState<boolean>(false);
-  const heroRef = useRef<HTMLElement>(null);
+
+  const openDrawer = (section: DrawerSection = 'menu') => {
+    sfx.paperFlip();
+    setDrawerSection(section);
+    setDrawerOpen(true);
+  };
 
   const fireImpact = () => {
     if (calmMotion) return;
@@ -93,20 +97,6 @@ function App() {
     document.body.classList.toggle('view-simple', viewMode === 'simple');
     return () => document.body.classList.remove('view-simple');
   }, [viewMode]);
-
-  // GSAP Shonen Cover Entrance Choreography (on mount, instant in Calm Motion)
-  useEffect(() => {
-    if (viewMode !== 'manga' || calmMotion || !heroRef.current) return;
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
-      tl.from('.mp-hero-h1', { x: -46, opacity: 0, duration: 0.38 })
-        .from('.mp-hero-role', { x: -24, opacity: 0, duration: 0.28 }, '<0.08')
-        .from('.mp-narration-box', { clipPath: 'inset(0 100% 0 0)', duration: 0.34 }, '<0.1')
-        .from('.mp-portrait-break', { y: 42, scale: 1.06, opacity: 0, duration: 0.42, ease: 'back.out(1.25)' }, 0.08)
-        .from('.mp-kpi-cell', { y: 20, opacity: 0, duration: 0.28, stagger: 0.06 }, 0.24);
-    }, heroRef);
-    return () => ctx.revert();
-  }, [calmMotion]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -181,14 +171,6 @@ function App() {
     window.setTimeout(() => setCopiedEmail(false), 2600);
   };
 
-  const handleHeroMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (calmMotion) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const nx = (e.clientX - rect.left) / rect.width - 0.5;
-    const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    setParallax({ x: nx * 10, y: ny * 7 });
-  };
-
   const matchedEvidence = useMemo(() => {
     if (!selectedSkill) return { projects: [] as Project[], roles: [] as typeof experience };
     const needle = selectedSkill.toLowerCase();
@@ -221,10 +203,11 @@ function App() {
 
   return (
     <div className={`mp-root ${pageShake ? 'is-shaking' : ''}`}>
+      <ParticleBackground calmMotion={calmMotion} inkNight={inkNight} />
       <HalftoneDefs />
       <ImpactFrameOverlay triggerKey={impactKey} calmMotion={calmMotion} />
 
-      {/* Sticky Manga Chapter Rail */}
+      {/* Sticky Manga × Creative Director Header Rail */}
       <header className="mp-rail">
         <div className="mp-rail-inner">
           <a
@@ -235,8 +218,8 @@ function App() {
               jumpTo('cover');
             }}
           >
-            <span className="mp-brand-mark is-spot">SS</span>
-            <span>SATNAM SINGH</span>
+            <span className="mp-brand-orbit" aria-hidden="true">✦</span>
+            <span>SATNAM</span>
           </a>
 
           <nav className="mp-nav" aria-label="Portfolio chapters">
@@ -280,9 +263,14 @@ function App() {
             >
               {inkNight ? 'PAPER' : 'INK NIGHT'}
             </button>
-            <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className="mp-btn-spot mp-btn-sm">
-              RESUME PDF ↗
-            </a>
+            <button
+              type="button"
+              className="mp-btn-spot mp-btn-sm"
+              onClick={() => openDrawer('menu')}
+              title="Open interactive directory & Let's Work form"
+            >
+              MENU / WORK ✦
+            </button>
           </div>
         </div>
         <div className="mp-progress-bar" aria-hidden="true">
@@ -291,90 +279,17 @@ function App() {
       </header>
 
       <main className="mp-page">
-        {/* ================= CH. 00 — CHAPTER TITLE SPREAD (HERO) ================= */}
-        <section id="cover" ref={heroRef} className="mp-chapter" aria-label="Introduction">
-          <div className="mp-hero-grid">
-            <MangaPanel tag="VOL. 2026 // COVER SPREAD" tone="light" calmMotion={calmMotion} className="mp-hero-copy">
-              <div>
-                <div className="mp-hero-eyebrow">
-                  <span className="mp-issue-pill">
-                    <span className="mp-dot-live" />
-                    {personal.location}
-                  </span>
-                  <DossierStamp text="AVAILABLE · CO-OP / FT" />
-                </div>
-
-                <h1 className="mp-hero-h1" style={{ marginTop: 14 }}>
-                  SATNAM
-                  <span className="mp-accent-line">SINGH</span>
-                </h1>
-                <p className="mp-hero-role">{personal.role}</p>
-              </div>
-
-              <div className="mp-narration-box">
-                <span className="mp-mono-label">ISSUE BRIEF</span>
-                <p>{personal.summary}</p>
-              </div>
-
-              <div className="mp-hero-ctas">
-                <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className="mp-btn-spot">
-                  DOWNLOAD RESUME PDF ↗
-                </a>
-                <button type="button" className="mp-btn-ink" onClick={() => jumpTo('builds')}>
-                  INSPECT CASE FILES ↓
-                </button>
-                <button type="button" className="mp-btn-paper" onClick={handleCopyEmail}>
-                  {copiedEmail ? 'EMAIL COPIED ✓' : 'COPY EMAIL'}
-                </button>
-                {copiedEmail && <DossierStamp text="STAMPED ✓" className="mp-stamp-sm" />}
-              </div>
-            </MangaPanel>
-
-            <MangaPanel tag="KEY ART // 出格" wipeDir="right" calmMotion={calmMotion} className="mp-hero-art-panel">
-              <div
-                className={`mp-art-stage ${timeStop ? 'is-timestop' : ''}`}
-                onMouseEnter={() => {
-                  setTimeStop(true);
-                  sfx.kiinGlint();
-                }}
-                onMouseMove={handleHeroMove}
-                onMouseLeave={() => {
-                  setTimeStop(false);
-                  setParallax({ x: 0, y: 0 });
-                }}
-              >
-                <BoilingFocusCanvas calmMotion={calmMotion} frozen={timeStop} focalX={0.5} focalY={0.38} density={68} />
-                <span className="mp-art-jp-sfx" aria-hidden="true">
-                  分析・設計
-                </span>
-                <MangaSfx text="ドンッ" calmMotion={calmMotion || timeStop} accent className="mp-hero-sfx-slam" />
-                {timeStop && (
-                  <svg viewBox="0 0 40 40" className="mp-glint-star" aria-hidden="true">
-                    <path d="M20 0 Q23 17 40 20 Q23 23 20 40 Q17 23 0 20 Q17 17 20 0 Z" fill="var(--paper)" stroke="var(--ink)" strokeWidth="2.2" />
-                  </svg>
-                )}
-                <span className="mp-af-corner mp-af-tl" aria-hidden="true" />
-                <span className="mp-af-corner mp-af-tr" aria-hidden="true" />
-                <span className="mp-af-corner mp-af-bl" aria-hidden="true" />
-                <span className="mp-af-corner mp-af-br" aria-hidden="true" />
-
-                <img
-                  src={HEADTILT_ART}
-                  alt="Halftone manga portrait of Satnam Singh"
-                  className="mp-portrait-break"
-                  style={
-                    calmMotion
-                      ? undefined
-                      : { transform: `translate3d(${parallax.x.toFixed(1)}px, ${parallax.y.toFixed(1)}px, 0)` }
-                  }
-                />
-
-                <div className="mp-hero-caption">
-                  {timeStop ? 'TIME-STOP // AF-LOCKED' : 'AF-LOCK // 4,500 ACCOUNTS · 1,000+ DEVICES'}
-                </div>
-              </div>
-            </MangaPanel>
-          </div>
+        {/* ================= CH. 00 — LAYERED CREATIVE DIRECTOR × MANGA HERO STAGE ================= */}
+        <section id="cover" className="mp-chapter" aria-label="Introduction">
+          <ScrambleHero
+            calmMotion={calmMotion}
+            location={personal.location}
+            resumeUrl={RESUME_URL}
+            onInspectBuilds={() => jumpTo('builds', true)}
+            onOpenContact={() => openDrawer('contact')}
+            onCopyEmail={handleCopyEmail}
+            copiedEmail={copiedEmail}
+          />
 
           <div className="mp-kpi-strip" aria-label="Key measurable outcomes">
             {heroKpis.map((kpi) => (
@@ -682,8 +597,18 @@ function App() {
               </div>
             </div>
           </div>
+          <FooterMarquee className="is-colophon" />
         </footer>
       </main>
+
+      <InfoDrawer
+        open={drawerOpen}
+        initialSection={drawerSection}
+        resumeUrl={RESUME_URL}
+        onClose={() => setDrawerOpen(false)}
+        onJumpToSection={(id) => jumpTo(id, true)}
+        onOpenProject={(proj) => setOpenProject(proj)}
+      />
 
       <DotWipeDrawer project={openProject} calmMotion={calmMotion} onClose={() => setOpenProject(null)} />
 

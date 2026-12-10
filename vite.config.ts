@@ -12,6 +12,15 @@ export default defineConfig(() => {
         host: '0.0.0.0',
       },
       plugins: [react()],
+      build: {
+        rollupOptions: {
+          input: {
+            main: path.resolve(__dirname, 'index.html'),
+            classic: path.resolve(__dirname, 'classic.html'),
+            ashish: path.resolve(__dirname, 'ashish-recreation/index.html'),
+          },
+        },
+      },
       resolve: {
         alias: {
           '@': path.resolve(__dirname, '.'),

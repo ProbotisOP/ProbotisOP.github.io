@@ -18,14 +18,19 @@
   --border-w: 3.5px;
   --gutter: 22px;
 
-  --font-display: 'Barlow Condensed', Impact, system-ui, sans-serif;
+  --font-display: 'Anton', 'Barlow Condensed', Impact, system-ui, sans-serif;
   --font-sfx: 'Dela Gothic One', 'Noto Sans JP', sans-serif;
   --font-editorial: 'Newsreader', Georgia, serif;
-  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-body: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   --font-jp: 'Noto Sans JP', sans-serif;
   --base-size: 16px;
   --base-leading: 1.6;
+}
+
+::selection {
+  background: var(--spot);
+  color: var(--paper);
 }
 
 body.theme-dark {
@@ -225,6 +230,566 @@ body {
   0% { transform: scale(0) rotate(-45deg); opacity: 0; }
   65% { transform: scale(1.25) rotate(12deg); opacity: 1; }
   100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* Fixed WebGL Particle & Energy-Line Field (z-0) */
+.mp-webgl-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.mp-root {
+  position: relative;
+}
+
+.mp-page {
+  position: relative;
+  z-index: 10;
+}
+
+/* Rotating ✦ Brand Circle (Blueprint §3.2 in Vermilion & Paper) */
+.mp-brand-orbit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--spot);
+  color: #ffffff;
+  border: 2.5px solid var(--ink);
+  font-size: 1.05rem;
+  line-height: 1;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
+  box-shadow: 2.5px 2.5px 0 var(--ink);
+}
+
+.mp-brand:hover .mp-brand-orbit {
+  transform: rotate(180deg);
+}
+
+/* ---------- Layered Creative Director × Manga Hero Stage ---------- */
+.cd-hero-stage {
+  position: relative;
+  min-height: clamp(640px, 82vh, 800px);
+  border: var(--border-w) solid var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+  background: color-mix(in srgb, var(--paper-card) 90%, transparent);
+  background-image: radial-gradient(color-mix(in srgb, var(--ink) 11%, transparent) 1.1px, transparent 1.1px);
+  background-size: 10px 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px 26px 64px;
+}
+
+.cd-hero-meta {
+  position: relative;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cd-meta-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cd-stage-tag {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 5px 10px;
+  text-transform: uppercase;
+  border: 2px solid var(--ink);
+}
+
+/* Z-10 Centered Full-Height Cut-out Subject (Face stays unobstructed in upper frame!) */
+.cd-hero-subject-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 30px;
+  transform: translateX(-50%);
+  z-index: 10;
+  height: 92%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+.cd-hero-subject {
+  height: 100%;
+  width: auto;
+  max-width: none;
+  display: block;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: contrast(1.06) drop-shadow(0 0 0 var(--paper)) drop-shadow(3px 0 0 var(--paper))
+    drop-shadow(-3px 0 0 var(--paper)) drop-shadow(0 22px 42px rgba(18, 18, 18, 0.32));
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: none;
+}
+
+.cd-hero-subject-wrap:hover .cd-hero-subject {
+  transform: scale(1.04);
+}
+
+.cd-hero-sfx {
+  position: absolute;
+  top: 10%;
+  right: -74px;
+  z-index: 12;
+  font-size: clamp(2rem, 3.2vw, 2.7rem);
+}
+
+/* Z-20 Lower-Middle Mammoth Typography + Bio Plate (Clear of Portrait Eyes/Face) */
+.cd-hero-content {
+  position: relative;
+  z-index: 20;
+  margin-top: auto;
+  padding-top: clamp(210px, 31vh, 275px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  pointer-events: none;
+}
+
+.cd-mammoth-h1 {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 0.86;
+  text-transform: uppercase;
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+}
+
+.cd-hero-stroke {
+  font-size: clamp(1.9rem, 4.4vw, 3.6rem);
+  color: var(--paper);
+  -webkit-text-stroke: 2.2px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 3px 3px 0 var(--ink);
+}
+
+.cd-hero-accent {
+  font-size: clamp(3.6rem, 10.6vw, 8.6rem);
+  color: var(--spot);
+  -webkit-text-stroke: 4px var(--paper);
+  paint-order: stroke fill;
+  text-shadow: 6px 6px 0 var(--ink);
+  letter-spacing: 0.015em;
+}
+
+.cd-bio-plate {
+  pointer-events: auto;
+  width: min(650px, 100%);
+  min-height: 92px;
+  background: color-mix(in srgb, var(--paper) 96%, transparent);
+  border: 2.5px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  padding: 12px 18px;
+  text-align: left;
+}
+
+.cd-bio-text {
+  margin: 6px 0 0;
+  font-family: var(--font-body);
+  font-size: clamp(0.92rem, 1.4vw, 1.04rem);
+  font-weight: 500;
+  line-height: 1.48;
+  color: var(--ink);
+}
+
+.cd-hero-actions {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Z-30 Infinite Stroked Marquee */
+.cd-marquee {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  overflow: hidden;
+  border-top: 2px solid color-mix(in srgb, var(--ink) 22%, transparent);
+  background: color-mix(in srgb, var(--paper) 82%, transparent);
+  backdrop-filter: blur(4px);
+  padding: 4px 0;
+  pointer-events: none;
+}
+
+.cd-marquee.is-colophon {
+  position: relative;
+  margin-top: 18px;
+  border: 2.5px solid var(--ink);
+  background: var(--paper-alt);
+}
+
+.cd-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: cd-marquee-scroll 26s linear infinite;
+}
+
+.cd-marquee-track span {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.2vw, 2.5rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1.25px color-mix(in srgb, var(--ink) 45%, transparent);
+  white-space: nowrap;
+  padding-right: 18px;
+}
+
+@keyframes cd-marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ---------- Sliding Spring InfoDrawer (z-50 · Sumi Charcoal + Vermilion) ---------- */
+.cd-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  background: rgba(18, 18, 18, 0.64);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.cd-drawer {
+  width: min(640px, 100vw);
+  height: 100%;
+  background: #1a1917;
+  color: #f3f0e8;
+  border-left: 3.5px solid var(--spot);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.cd-drawer-head {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  background: rgba(26, 25, 23, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(243, 240, 232, 0.14);
+}
+
+.cd-drawer-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--spot);
+}
+
+.cd-drawer-back,
+.cd-drawer-close {
+  appearance: none;
+  background: transparent;
+  color: #f3f0e8;
+  border: 1.5px solid rgba(243, 240, 232, 0.28);
+  padding: 6px 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+}
+
+.cd-drawer-back:hover,
+.cd-drawer-close:hover {
+  border-color: var(--spot);
+  color: var(--spot);
+}
+
+.cd-drawer-body {
+  padding: 26px 24px 40px;
+  flex: 1;
+}
+
+.cd-drawer-menu {
+  display: flex;
+  flex-direction: column;
+}
+
+.cd-menu-row {
+  appearance: none;
+  border: none;
+  border-bottom: 1px solid rgba(243, 240, 232, 0.14);
+  background: transparent;
+  color: #f3f0e8;
+  padding: 20px 6px;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) 26px;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  transition: padding-left 180ms ease, color 160ms ease;
+}
+
+.cd-menu-row:hover {
+  padding-left: 16px;
+  color: var(--spot);
+}
+
+.cd-menu-num {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--spot);
+}
+
+.cd-menu-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cd-menu-text strong {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.8vw, 2.6rem);
+  line-height: 0.96;
+  letter-spacing: 0.03em;
+}
+
+.cd-menu-text small {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: rgba(243, 240, 232, 0.58);
+}
+
+.cd-drawer-section h2 {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.6vw, 2.5rem);
+  letter-spacing: 0.03em;
+  line-height: 1;
+  color: #f3f0e8;
+}
+
+.cd-lead {
+  margin: 0 0 18px;
+  color: rgba(243, 240, 232, 0.8);
+  font-size: 0.94rem;
+}
+
+.cd-drawer-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cd-drawer-card {
+  border: 1.5px solid rgba(243, 240, 232, 0.18);
+  background: rgba(243, 240, 232, 0.04);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-decoration: none;
+  color: #f3f0e8;
+}
+
+.cd-drawer-card.is-link:hover {
+  border-color: var(--spot);
+}
+
+.cd-drawer-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cd-drawer-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: rgba(243, 240, 232, 0.74);
+}
+
+.cd-drawer-card-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.cd-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.cd-stat-box {
+  border: 1.5px solid rgba(243, 240, 232, 0.18);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.cd-stat-box strong {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--spot);
+}
+
+.cd-stat-box span {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: rgba(243, 240, 232, 0.7);
+}
+
+.cd-btn-accent,
+.cd-btn-ghost {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.cd-btn-accent {
+  background: var(--spot);
+  color: #ffffff;
+  border: 2px solid var(--spot);
+}
+
+.cd-btn-accent:hover {
+  background: var(--spot-dark);
+}
+
+.cd-btn-ghost {
+  background: transparent;
+  color: #f3f0e8;
+  border: 1.5px solid rgba(243, 240, 232, 0.34);
+}
+
+.cd-btn-ghost:hover {
+  border-color: var(--spot);
+  color: var(--spot);
+}
+
+.cd-btn-full {
+  width: 100%;
+}
+
+.cd-inline-link {
+  color: var(--spot);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+/* Contact Form (Blueprint §3.6: transparent bottom-border inputs -> Vermilion focus) */
+.cd-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cd-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cd-field span {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: rgba(243, 240, 232, 0.65);
+}
+
+.cd-field input,
+.cd-field select,
+.cd-field textarea {
+  width: 100%;
+  background: transparent;
+  color: #f3f0e8;
+  border: none;
+  border-bottom: 1.5px solid rgba(243, 240, 232, 0.35);
+  padding: 10px 2px;
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  outline: none;
+  transition: border-color 160ms ease;
+}
+
+.cd-field select option {
+  background: #1a1917;
+  color: #f3f0e8;
+}
+
+.cd-field input:focus,
+.cd-field select:focus,
+.cd-field textarea:focus {
+  border-bottom-color: var(--spot);
+}
+
+.cd-form-success {
+  border: 2px solid var(--spot);
+  background: rgba(240, 60, 30, 0.12);
+  padding: 16px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  color: #f3f0e8;
+}
+
+.cd-form-success p {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: rgba(243, 240, 232, 0.8);
 }
 
 /* ---------- Lemo-Opuscar Animated Manga Showreel ---------- */
@@ -3044,6 +3609,26 @@ button.ea-link-step:hover {
     transform: none;
   }
 
+  .cd-hero-stage {
+    min-height: 620px;
+    padding: 16px 14px 56px;
+  }
+
+  .cd-hero-subject-wrap {
+    height: 66%;
+    bottom: auto;
+    top: 96px;
+  }
+
+  .cd-hero-content {
+    padding-top: 235px;
+  }
+
+  .cd-hero-sfx {
+    right: -12px;
+    top: 4%;
+  }
+
   .mp-hero-art-panel,
   .mp-art-stage {
     min-height: 330px;
@@ -3057,6 +3642,7 @@ button.ea-link-step:hover {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .cd-marquee-track { animation: none; }
   .mp-panel,
   .mp-panel.mp-slant-left.is-in,
   .mp-panel.mp-slant-right.is-in {
